@@ -25,6 +25,7 @@ tools/7z/
 _distbak/
 assets/pack_bak/
 _testappdir/
+_verify/
 _e.txt
 _o.txt
 _err.txt
