@@ -1,0 +1,12 @@
+﻿PyQt5==5.15.10
+Pillow
+PyYAML
+requests
+py7zr
+multivolumefile
+pyzstd
+pyppmd
+inflate64
+pybcj
+texttable
+pycryptodomex

@@ -1,0 +1,10 @@
+pyppmd/__init__.py,sha256=XHIyLScxucyselLbdURaGLS-iaaJ2n4T7TX-HqjGD6g,7999
+pyppmd/py.typed,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0
+pyppmd/c/_ppmd.cp312-win_amd64.pyd,sha256=Ba_y2dpXHQNSVVqcioXX9apyE9SC-pWK3t-uJZ4HJq4,57344
+pyppmd/c/c_ppmd.py,sha256=1yCdfmzd2ukYGpx7Pu_5C-O9wAFy3wPf0swgxt-2Dqg,461
+pyppmd/cffi/cffi_ppmd.py,sha256=4XFvngBGIPqGfE3R8ZtF1pRQvSGOnoLsOHjw0nzIuUQ,27188
+pyppmd-2.0.0b2.dist-info/licenses/LICENSE,sha256=Hn5rrlpb3jLxrlp8N6CC0asDz4k1T3-TasQL6eOaZTE,27032
+pyppmd-2.0.0b2.dist-info/METADATA,sha256=ITAS_dkRJFo8nwssG3Rja5mVNyx02qark76sdFCo3Gk,5266
+pyppmd-2.0.0b2.dist-info/WHEEL,sha256=smAfYAdc4xihz0sI8rUsw5fnCPd2yjYFBM0up6OiEDE,101
+pyppmd-2.0.0b2.dist-info/top_level.txt,sha256=oI9A6TS272sAHjryEKAiyFJkIMwC7DxWsfF7zlFviFw,7
+pyppmd-2.0.0b2.dist-info/RECORD,,

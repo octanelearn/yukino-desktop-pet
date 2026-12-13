@@ -1,0 +1,56 @@
+# AI Desktop Pet - Yukinoww
+# 雪乃桌宠：本地 Ollama(GGUF) + 现有 GPT-SoVITS 服务 + GIF 动画
+
+app:
+  name: "雪乃桌宠"
+  version: "1.0.0"
+
+# 本地 Ollama 推理服务（已设 OLLAMA_MODELS 到工作区）
+llm:
+  base_url: "http://127.0.0.1:11434"
+  model: "yukino"                  # ollama create yukino 后的模型名
+  system_prompt_file: "assets/persona/system_prompt.txt"
+  num_ctx: 4096
+  temperature: 0.7
+  top_p: 0.9
+
+# GPT-SoVITS 语音合成服务（只读调用，不改动该服务）
+tts:
+  url: "http://127.0.0.1:9880/tts"
+  tone: "strong"                   # strong / soft
+  enabled: true
+  token_file: "D:/qq-bridge/tools/tts/tts-token.txt"   # 只读引用，勿改该服务
+
+# GIF 动画映射：状态 -> 文件（工作区内的 9 张 GIF）
+animation:
+  idle: "Yukino_无聊.gif"
+  thinking: "yukino_思考.gif"
+  talking: "vip皮肤yukino_微笑.gif"
+  happy: "yukino_开心点赞.gif"
+  love: "yukino_比心.gif"
+  angry: "yukino_抓狂.gif"
+  sleepy: "Yukino_睡觉.gif"
+  error: "yukino_宕机.gif"
+  peek: "yukino_探头.gif"
+  default_fps: 30
+
+# 窗口
+window:
+  width: 200
+  height: 300
+  pet_size: 200
+  start_x: 200
+  start_y: 150
+  always_on_top: true
+  frameless: true
+  transparent: true
+
+# 对话
+chat:
+  max_history: 12
+  save_history: true
+  history_file: "data/chat_history.json"
+
+logging:
+  level: "INFO"
+  file: "logs/app.log"

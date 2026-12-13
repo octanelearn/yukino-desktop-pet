@@ -1,0 +1,54 @@
+# 雪乃桌宠 · 发布版配置
+# 本包内置本地语音运行时（首次启动自动解压到 %LOCALAPPDATA%\雪乃桌宠\tts）。
+# 语音优先用内置运行时；仅当运行时缺失时才回退到下方 tts.url。
+
+app:
+  name: "雪乃桌宠"
+  version: "1.0.0"
+
+# 本地 Ollama 推理服务（自带 GGUF 模型的 ollama 服务）
+llm:
+  base_url: "http://127.0.0.1:11434"
+  model: "yukino"
+  system_prompt_file: "assets/persona/system_prompt.txt"
+  num_ctx: 4096
+  temperature: 0.7
+  top_p: 0.9
+
+# 语音：优先内置运行时；url/token_file 仅在运行时缺失时作回退
+tts:
+  url: ""
+  tone: "strong"
+  enabled: true
+
+# GIF 动画映射（资源已加密在 assets/pack）
+animation:
+  idle: "Yukino_无聊.gif"
+  thinking: "yukino_思考.gif"
+  talking: "vip皮肤yukino_微笑.gif"
+  happy: "yukino_开心点赞.gif"
+  love: "yukino_比心.gif"
+  angry: "yukino_抓狂.gif"
+  sleepy: "Yukino_睡觉.gif"
+  error: "yukino_宕机.gif"
+  peek: "yukino_探头.gif"
+  default_fps: 30
+
+window:
+  width: 200
+  height: 300
+  pet_size: 200
+  start_x: 200
+  start_y: 150
+  always_on_top: true
+  frameless: true
+  transparent: true
+
+chat:
+  max_history: 12
+  save_history: true
+  history_file: "data/chat_history.json"
+
+logging:
+  level: "INFO"
+  file: "logs/app.log"

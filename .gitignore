@@ -1,0 +1,21 @@
+﻿# 运行时/构建产物
+venv/
+build/
+dist/
+build_runtime/
+release/
+logs/
+data/
+_wheels/
+__pycache__/
+*.pyc
+
+# 模型与运行时大文件（体积过大，走 Release 分发）
+models/
+tools/llama-vulkan/
+tools/llama-vulkan.zip
+tools/7z/
+
+# 密钥
+.gh_token
+*.log
