@@ -25,8 +25,15 @@ def _pack_dir():
 PACK_DIR = None  # 兼容旧引用；实际请用 _pack_dir()
 
 
+# 内置资源解密密钥（发行版用；环境变量 YUKINO_ASSET_KEY 优先，便于开发期覆盖）。
+# 与 tools/pack_assets.py 构建时使用的密钥必须一致。
+_BUILTIN_ASSET_KEY = 'YukiNobody-2026-2253da7bea77104e7b71314517678f4b'
+
+
 def _derive_key():
     k = os.environ.get('YUKINO_ASSET_KEY', '').strip()
+    if not k:
+        k = _BUILTIN_ASSET_KEY
     if not k:
         return None
     return hashlib.sha256(k.encode('utf-8')).digest()
@@ -86,7 +93,10 @@ def load_animation(state):
                 obj = json.loads(plain.decode('utf-8'))
                 gif_bytes = base64.b64decode(obj['gif'])
                 thumb = base64.b64decode(obj.get('thumb', '')) if obj.get('thumb') else None
-                fd, tmp = tempfile.mkstemp(suffix='.gif', prefix='yukino_')
+                # 显式落到系统临时目录下的专用子目录，绝不污染 exe 同级根目录
+                tmpdir = os.path.join(tempfile.gettempdir(), 'YukinowwPet_gifs')
+                os.makedirs(tmpdir, exist_ok=True)
+                fd, tmp = tempfile.mkstemp(suffix='.gif', prefix='yukino_', dir=tmpdir)
                 os.write(fd, gif_bytes)
                 os.close(fd)
                 result = (tmp, thumb)
@@ -104,6 +114,18 @@ def cleanup():
                 os.remove(gif)
         except Exception:
             pass
+    _cache.clear()
+
+
+def purge_leftover():
+    """启动时清理上次异常退出残留的临时 gif 目录。"""
+    try:
+        import shutil
+        tmpdir = os.path.join(tempfile.gettempdir(), 'YukinowwPet_gifs')
+        if os.path.isdir(tmpdir):
+            shutil.rmtree(tmpdir, ignore_errors=True)
+    except Exception:
+        pass
 
 
 def load_persona_text(name='system_prompt.txt'):

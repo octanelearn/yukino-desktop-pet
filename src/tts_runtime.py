@@ -58,7 +58,13 @@ def _archive_path():
 
 
 def runtime_dir():
-    """运行时解压目标目录：%LOCALAPPDATA%\\雪乃桌宠\\tts。"""
+    """运行时解压目标目录：%LOCALAPPDATA%\\雪乃桌宠\\tts。
+
+    可用环境变量 YUKINOWW_APP_DIR 覆盖根目录（便携/测试用）。
+    """
+    override = os.environ.get('YUKINOWW_APP_DIR')
+    if override:
+        return os.path.join(override, 'tts')
     base = os.environ.get('LOCALAPPDATA') or os.path.join(os.path.expanduser('~'), 'AppData', 'Local')
     return os.path.join(base, '雪乃桌宠', 'tts')
 

@@ -104,37 +104,55 @@ def _ascii_models_dir(src):
     if sp:
         logger.info(f'模型库中文路径 -> 短路径: {sp}')
         return sp
-    # 兜底：建 junction 到纯 ASCII 目标
-    base = os.environ.get('LOCALAPPDATA') or os.path.join(os.path.expanduser('~'), 'AppData', 'Local')
-    link = os.path.join(base, 'Yukinoww', 'ollama_models')
+    # 兜底：在若干纯 ASCII 目录下尝试建目录联接(junction)/软链指向 src。
+    # 依次尝试 TEMP / LOCALAPPDATA / USERPROFILE，任一成功后立即返回。
+    cand_bases = []
     try:
-        os.makedirs(os.path.dirname(link), exist_ok=True)
-        if os.path.islink(link) or os.path.exists(link):
-            # 已存在：若指向正确就用；否则尝试重建
-            try:
-                real = os.path.realpath(link)
-                if os.path.normcase(real) == os.path.normcase(os.path.realpath(src)):
-                    return link
-            except Exception:
-                pass
-            try:
-                os.rmdir(link)
-            except Exception:
-                pass
-        if not os.path.exists(link):
-            try:
-                os.symlink(src, link, target_is_directory=True)
-            except (OSError, NotImplementedError, AttributeError):
-                # 无符号链接权限 -> 用 mklink /J（junction，不需管理员）
-                import subprocess
-                subprocess.run(['cmd', '/c', 'mklink', '/J', link, src],
-                               creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        if os.path.isdir(link) and _is_ascii(link):
-            logger.info(f'模型库中文路径 -> 联接: {link}')
-            return link
-    except Exception as e:
-        logger.warning(f'建立 ASCII 模型库联接失败，退回原路径: {e}')
+        import tempfile as _tf
+        cand_bases.append(_tf.gettempdir())
+    except Exception:
+        pass
+    _la = os.environ.get('LOCALAPPDATA') or os.path.join(os.path.expanduser('~'), 'AppData', 'Local')
+    cand_bases.append(_la)
+    cand_bases.append(os.path.expanduser('~'))
+    cand_bases.append(os.path.dirname(src))
+    seen = set()
+    for base in cand_bases:
+        if not base or not _is_ascii(base):
+            continue
+        link = os.path.join(base, 'Yukinoww', 'ollama_models')
+        key = os.path.normcase(link)
+        if key in seen:
+            continue
+        seen.add(key)
+        try:
+            os.makedirs(os.path.dirname(link), exist_ok=True)
+            if os.path.islink(link) or os.path.exists(link):
+                try:
+                    real = os.path.realpath(link)
+                    if os.path.normcase(real) == os.path.normcase(os.path.realpath(src)):
+                        return link
+                except Exception:
+                    pass
+                try:
+                    os.rmdir(link)
+                except Exception:
+                    pass
+            if not os.path.exists(link):
+                try:
+                    os.symlink(src, link, target_is_directory=True)
+                except (OSError, NotImplementedError, AttributeError):
+                    import subprocess
+                    subprocess.run(['cmd', '/c', 'mklink', '/J', link, src],
+                                   creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if os.path.isdir(link) and _is_ascii(link):
+                logger.info(f'模型库中文路径 -> 联接: {link}')
+                return link
+        except Exception as e:
+            logger.warning(f'建立 ASCII 模型库联接失败({base}): {e}')
+            continue
+    logger.warning('所有 ASCII 模型库联接尝试失败，退回中文原路径（ollama 可能无法加载模型）')
     return src
 
 

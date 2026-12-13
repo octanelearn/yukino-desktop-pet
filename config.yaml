@@ -14,12 +14,14 @@ llm:
   temperature: 0.7
   top_p: 0.9
 
-# GPT-SoVITS 语音合成服务（只读调用，不改动该服务）
+# GPT-SoVITS 语音合成服务
+# 注意：发行版默认使用内置 TTS 运行时（随包解压、自动启动、由程序内部指定端点）。
+# 下面的 url/token_file 仅在内置运行时缺失时作为回退，普通用户无需配置。
 tts:
   url: "http://127.0.0.1:9880/tts"
   tone: "strong"                   # strong / soft
   enabled: true
-  token_file: "D:/qq-bridge/tools/tts/tts-token.txt"   # 只读引用，勿改该服务
+  token_file: ""                   # 留空；仅开发期对接外部 TTS 服务时才需要
 
 # GIF 动画映射：状态 -> 文件（工作区内的 9 张 GIF）
 animation:

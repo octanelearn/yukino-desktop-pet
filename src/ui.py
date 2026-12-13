@@ -693,6 +693,10 @@ class PetWindow(QWidget):
 def run_app():
     app = QApplication([])
     app.setQuitOnLastWindowClosed(False)  # 关窗口不退出，靠托盘常驻
+    try:
+        asset_loader.purge_leftover()  # 清上次异常退出的临时 gif
+    except Exception:
+        pass
     ic = res_path('assets', 'tray.ico')
     if os.path.exists(ic):
         app.setWindowIcon(QIcon(ic))
@@ -708,7 +712,16 @@ def run_app():
     w = PetWindow()
     w.show()
     logger.info('雪乃桌宠已启动；托盘图标单击显示/隐藏，右键菜单设置。')
+    # 退出时清理临时解密出来的 gif，避免残留
+    try:
+        app.aboutToQuit.connect(asset_loader.cleanup)
+    except Exception:
+        pass
     app.exec_()
+    try:
+        asset_loader.cleanup()
+    except Exception:
+        pass
 
 
 if __name__ == '__main__':

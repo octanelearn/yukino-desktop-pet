@@ -84,7 +84,32 @@ def build_zip(tag, exclude_dirs=(), exclude_names=(), split_mb=0):
                 idx += 1
         os.remove(zpath)
         print(f'✓ 已分 {idx-1} 卷，原 zip 已删除')
+        _write_sha256([f'{zpath}.{i:03d}' for i in range(1, idx)])
+    else:
+        _write_sha256([zpath])
     return zpath
+
+
+def _write_sha256(paths):
+    """为发布产物生成 SHA256SUMS.txt（放 release/ 根）。"""
+    import hashlib
+    lines = []
+    for p in paths:
+        if not os.path.exists(p):
+            continue
+        h = hashlib.sha256()
+        with open(p, 'rb') as f:
+            for chunk in iter(lambda: f.read(1024 * 1024 * 8), b''):
+                h.update(chunk)
+        lines.append(f'{h.hexdigest()}  {os.path.basename(p)}')
+    if not lines:
+        return
+    out = os.path.join(OUT, 'SHA256SUMS.txt')
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
+    print(f'✓ 校验文件: {out}')
+    for ln in lines:
+        print('   ' + ln)
 
 
 def write_readme(no_models=False):

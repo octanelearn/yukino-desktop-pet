@@ -1,4 +1,4 @@
-﻿# 运行时/构建产物
+# 运行时/构建产物
 venv/
 build/
 dist/
@@ -18,4 +18,14 @@ tools/7z/
 
 # 密钥
 .gh_token
+.assetkey
 *.log
+
+# 本地测试/备份残留（不发布）
+_distbak/
+assets/pack_bak/
+_testappdir/
+_e.txt
+_o.txt
+_err.txt
+_out.txt
